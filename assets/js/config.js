@@ -13,8 +13,8 @@ window.SITE_CONFIG = {
     nome: "JC Porcelanataria",
     slogan: "Precisão em cada detalhe, excelência em cada projeto.",
     // Logotipos oficiais (extraídos da arte da marca)
-    logoSimbolo:  "assets/img/marca/logo-jc-simbolo.svg",        // usado no cabeçalho
-    logoCompleto: "assets/img/marca/logo-jc-porcelanataria.svg", // usado na abertura e no rodapé
+    logoSimbolo:  "assets/img/marca/logo-jc-simbolo-transparente.svg",        // usado no cabeçalho
+    logoCompleto: "assets/img/marca/logo-jc-porcelanataria-transparente.svg", // usado na abertura e no rodapé
     cidade: "",                         // Ex.: "São Paulo – SP" (usado no SEO e no rodapé)
     site: "https://bright-skyblue-mongoose-68.hostingersite.com" // Domínio final (usado no SEO)
   },
