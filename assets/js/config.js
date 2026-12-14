@@ -1,5 +1,5 @@
 /* =====================================================================
-   ARQUIVO DE CONFIGURAÇÃO DO SITE
+   ARQUIVO DE CONFIGURAÇÃO DO SITE — JC PORCELANATARIA
    ---------------------------------------------------------------------
    Edite SOMENTE este arquivo para trocar os dados da empresa.
    Tudo o que estiver entre aspas pode ser alterado livremente.
@@ -10,9 +10,11 @@ window.SITE_CONFIG = {
 
   /* ---------- EMPRESA ---------- */
   empresa: {
-    nome: "Nome da Empresa",            // Ex.: "Atelier Pedra Viva"
-    slogan: "Cubas esculpidas e acabamentos em pedra",
-    logo: "",                           // Caminho da imagem, ex.: "assets/img/logo.svg". Vazio = usa o nome em texto.
+    nome: "JC Porcelanataria",
+    slogan: "Precisão em cada detalhe, excelência em cada projeto.",
+    // Logotipos oficiais (extraídos da arte da marca)
+    logoSimbolo:  "assets/img/marca/logo-jc-simbolo.svg",        // usado no cabeçalho
+    logoCompleto: "assets/img/marca/logo-jc-porcelanataria.svg", // usado na abertura e no rodapé
     cidade: "",                         // Ex.: "São Paulo – SP" (usado no SEO e no rodapé)
     site: "https://bright-skyblue-mongoose-68.hostingersite.com" // Domínio final (usado no SEO)
   },
@@ -21,75 +23,80 @@ window.SITE_CONFIG = {
   contato: {
     // Somente números: 55 + DDD + número. Ex.: "5511987654321"
     whatsapp: "5500000000000",
-    telefone: "(00) 00000-0000",        // Como deve aparecer no site
-    telefoneLink: "+5500000000000",     // Para o link de ligação (tel:)
-    instagram: "seuinstagram",          // Somente o usuário, sem @
+    telefone: "",                       // Como deve aparecer no site. Ex.: "(11) 98765-4321". Vazio = não aparece
+    telefoneLink: "",                   // Para o link de ligação. Ex.: "+5511987654321"
+    instagram: "",                      // Somente o usuário, sem @. Vazio = não aparece
     email: "",                          // Opcional
     endereco: "",                       // Opcional. Vazio = não aparece
     mapsLink: "",                       // Opcional. Link do Google Maps
-    horarios: [
-      { dias: "Segunda a sexta", horas: "00h às 00h" },
-      { dias: "Sábado",          horas: "00h às 00h" }
-    ]
+    // Horários de atendimento. Vazio = não aparece. Exemplo de preenchimento:
+    // horarios: [ { dias: "Segunda a sexta", horas: "8h às 18h" }, { dias: "Sábado", horas: "8h às 12h" } ]
+    horarios: []
   },
 
   /* ---------- MENSAGENS DO WHATSAPP ---------- */
   mensagens: {
-    padrao:   "Olá! Conheci o trabalho de vocês pelo site e gostaria de mais informações.",
-    orcamento:"Olá! Conheci o trabalho de vocês pelo site e gostaria de solicitar um orçamento para uma cuba esculpida.",
-    flutuante:"Olá! Vim pelo site e gostaria de falar com vocês.",
-    contato:  "Olá! Vim pelo site e gostaria de tirar algumas dúvidas.",
-    servico:  "Olá! Conheci o trabalho de vocês pelo site e gostaria de um orçamento para: {servico}.",
-    projeto:  "Olá! Vi o projeto \"{projeto}\" no site e gostaria de algo parecido. Podemos conversar?"
+    padrao:   "Olá, JC Porcelanataria! Conheci o trabalho de vocês pelo site e gostaria de mais informações.",
+    orcamento:"Olá, JC Porcelanataria! Conheci o trabalho de vocês pelo site e gostaria de solicitar um orçamento.",
+    flutuante:"Olá, JC Porcelanataria! Vim pelo site e gostaria de falar com vocês.",
+    contato:  "Olá, JC Porcelanataria! Vim pelo site e gostaria de tirar algumas dúvidas.",
+    servico:  "Olá, JC Porcelanataria! Conheci o trabalho de vocês pelo site e gostaria de um orçamento para: {servico}.",
+    projeto:  "Olá, JC Porcelanataria! Vi o projeto \"{projeto}\" no site e gostaria de algo parecido. Podemos conversar?"
   },
 
   /* ---------- TEXTOS PRINCIPAIS ---------- */
   hero: {
-    titulo: "Transformamos pedras em peças únicas.",
-    subtitulo: "Elegância, precisão e acabamento em cada detalhe. Conheça nossos projetos e solicite seu orçamento."
+    titulo: "Precisão em cada detalhe, excelência em cada projeto.",
+    subtitulo: "Pias de porcelanato, nichos e bancadas feitos sob medida. Conheça nossos projetos e solicite seu orçamento."
   },
 
+  /* ---------- VALORES ---------- */
+  valores: [
+    { titulo: "Profissionalismo", texto: "Atendimento sério e organizado, do primeiro contato à entrega.", icone: "escudo" },
+    { titulo: "Qualidade",        texto: "Cuidado com o corte, o encaixe e o acabamento de cada peça.",  icone: "diamante" },
+    { titulo: "Confiança",        texto: "Clareza em cada etapa, para você saber exatamente o que esperar.", icone: "aperto" }
+  ],
+
   sobre: {
-    titulo: "Cada peça nasce de um projeto pensado para o seu espaço.",
+    titulo: "Porcelanato trabalhado com precisão, peça por peça.",
     paragrafos: [
-      "Somos especializados em cubas esculpidas, pias e acabamentos em pedra. Do primeiro contato à entrega, acompanhamos cada etapa com atenção ao desenho, ao encaixe e ao toque final.",
-      "Trabalhamos com cuidado na escolha dos materiais e na execução de cada corte, para que o resultado seja durável, funcional e bonito por muitos anos."
+      "A JC Porcelanataria executa pias de porcelanato, nichos e bancadas sob medida. Cada projeto começa pelas medidas e pelo estilo do seu ambiente, e termina em um acabamento limpo e bem resolvido.",
+      "Trabalhamos com atenção a cada corte e a cada encaixe, para que o resultado seja durável, funcional e bonito por muitos anos."
     ],
     // Etapas do atendimento (edite, remova ou adicione)
     etapas: [
       { titulo: "Conversa",  texto: "Entendemos o ambiente, as medidas e o estilo que você procura." },
       { titulo: "Projeto",   texto: "Definimos formato, dimensões e acabamento da peça." },
-      { titulo: "Produção",  texto: "A peça é cortada, esculpida e acabada com precisão." },
+      { titulo: "Produção",  texto: "A peça é cortada, montada e acabada com precisão." },
       { titulo: "Entrega",   texto: "Conferimos cada detalhe antes de a peça chegar até você." }
     ]
   },
 
   /* ---------- SERVIÇOS ---------- */
+  // icone: "pia", "nicho" ou "bancada"
   servicos: [
-    { titulo: "Cubas esculpidas",      texto: "Cubas esculpidas na própria pedra, com formato e caimento planejados para o seu banheiro ou lavabo." },
-    { titulo: "Pias personalizadas",   texto: "Pias desenhadas sob medida, pensadas para o uso diário e para a harmonia do ambiente." },
-    { titulo: "Bancadas",              texto: "Bancadas com recortes, frontões e acabamentos ajustados às medidas do seu projeto." },
-    { titulo: "Projetos sob medida",   texto: "Peças especiais desenvolvidas a partir da sua ideia, do seu arquiteto ou do seu projeto de interiores." },
-    { titulo: "Acabamentos em pedras", texto: "Detalhes e arremates em pedra que valorizam o conjunto e elevam o padrão do ambiente." }
+    { titulo: "Pia de porcelanato", texto: "Pias esculpidas em porcelanato, com formato, medidas e caimento planejados para o seu banheiro, lavabo ou cozinha.", icone: "pia" },
+    { titulo: "Nichos",             texto: "Nichos embutidos que organizam o ambiente e dão continuidade ao revestimento, com arremates precisos.", icone: "nicho" },
+    { titulo: "Bancadas",           texto: "Bancadas sob medida, com recortes e acabamentos ajustados ao seu projeto.", icone: "bancada" }
   ],
 
   /* ---------- PROJETOS (VÍDEOS) ---------- */
   projetos: [
     {
-      titulo: "Cuba esculpida com torneira dourada",
-      descricao: "Cuba esculpida em acabamento marmorizado, combinada com metais dourados.",
+      titulo: "Pia esculpida com torneira dourada",
+      descricao: "Pia esculpida com acabamento marmorizado, combinada com metais dourados.",
       video: "assets/video/cuba-torneira-dourada.mp4",
       poster: "assets/img/poster-torneira-dourada.jpg"
     },
     {
-      titulo: "Cuba esculpida branca marmorizada",
+      titulo: "Pia esculpida branca marmorizada",
       descricao: "Peça branca com veios marmorizados, linhas retas e acabamento polido.",
       video: "assets/video/cuba-marmorizada-branca.mp4",
       poster: "assets/img/poster-marmorizada-branca.jpg"
     },
     {
-      titulo: "Da fabricação ao acabamento",
-      descricao: "Detalhes da produção de uma cuba esculpida, antes da instalação.",
+      titulo: "Da produção ao acabamento",
+      descricao: "Detalhes da produção de uma pia esculpida, antes da instalação.",
       video: "assets/video/cuba-fabricacao.mp4",
       poster: "assets/img/poster-fabricacao.jpg"
     }
@@ -103,7 +110,7 @@ window.SITE_CONFIG = {
 
   /* ---------- SEO ---------- */
   seo: {
-    titulo: "Cubas esculpidas, pias e acabamentos em pedra",
-    descricao: "Cubas esculpidas, pias personalizadas, bancadas e acabamentos em pedra sob medida. Veja nossos projetos e agende pelo WhatsApp."
+    titulo: "JC Porcelanataria | Pias de porcelanato, nichos e bancadas",
+    descricao: "JC Porcelanataria: pias de porcelanato, nichos e bancadas sob medida. Precisão em cada detalhe, excelência em cada projeto. Agende pelo WhatsApp."
   }
 };

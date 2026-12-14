@@ -46,16 +46,16 @@
     if (Array.isArray(v) && v.length) el.innerHTML = v.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
   });
 
-  /* Logotipo em imagem (opcional) */
-  if (empresa.logo) {
-    $$('.brand').forEach(function (b) {
-      b.innerHTML = '<img src="' + esc(empresa.logo) + '" alt="' + esc(empresa.nome) + '">';
-    });
-  }
+  /* Logotipos (caminhos definidos no config) */
+  $$('[data-logo]').forEach(function (img) {
+    var src = empresa[img.getAttribute('data-logo')];
+    if (src) img.setAttribute('src', src);
+    if (empresa.nome) img.setAttribute('alt', empresa.nome);
+  });
 
   /* SEO */
   var seo = C.seo || {};
-  if (seo.titulo) doc.title = (empresa.nome && !/^Nome da Empresa$/.test(empresa.nome) ? empresa.nome + ' | ' : '') + seo.titulo;
+  if (seo.titulo) doc.title = seo.titulo;
   if (seo.descricao) { var md = $('meta[name="description"]'); if (md) md.setAttribute('content', seo.descricao); }
 
   /* ---------- Etapas (Sobre) ---------- */
@@ -69,15 +69,28 @@
     } else stepsEl.remove();
   }
 
+  /* ---------- Valores ---------- */
+  var ICONS = { escudo: 'escudo', diamante: 'diamante', aperto: 'aperto', pia: 'pia', nicho: 'nicho', bancada: 'bancada' };
+  var valuesEl = $('#values');
+  var values = C.valores || [];
+  if (valuesEl) {
+    if (values.length) {
+      valuesEl.innerHTML = values.map(function (v) {
+        return '<li class="value reveal">' + (ICONS[v.icone] ? icon(ICONS[v.icone]) : '') +
+          '<div><h3>' + esc(v.titulo) + '</h3><p>' + esc(v.texto) + '</p></div></li>';
+      }).join('');
+    } else valuesEl.parentElement.remove();
+  }
+
   /* ---------- Serviços ---------- */
   var services = C.servicos || [];
   var svcGrid = $('#svcGrid');
   if (svcGrid) {
     svcGrid.innerHTML = services.map(function (s) {
-      return '<li class="svc reveal"><h3>' + esc(s.titulo) + '</h3><p>' + esc(s.texto) + '</p>' +
+      return '<li class="svc reveal">' + (ICONS[s.icone] ? '<span class="svc-ic">' + icon(ICONS[s.icone]) + '</span>' : '') + '<h3>' + esc(s.titulo) + '</h3><p>' + esc(s.texto) + '</p>' +
         '<a href="' + esc(waLink(fill(msgs.servico, { servico: s.titulo }))) + '" target="_blank" rel="noopener">Solicitar orçamento' + icon('arrow') + '</a></li>';
     }).join('') +
-      '<li class="svc svc-cta reveal"><h3>Tem um projeto diferente?</h3><p>Conte sua ideia. Avaliamos medidas, formato e acabamento para criar uma peça exclusiva.</p>' +
+      '<li class="svc svc-cta reveal"><span class="svc-ic">' + icon('wa') + '</span><h3>Tem um projeto diferente?</h3><p>Conte sua ideia. Avaliamos medidas, formato e acabamento para criar uma peça exclusiva.</p>' +
       '<a href="#agendamento">Agendar atendimento' + icon('arrow') + '</a></li>';
   }
 
@@ -394,6 +407,8 @@
     description: seo.descricao,
     url: empresa.site,
     image: (empresa.site || '').replace(/\/$/, '') + '/assets/img/og-image.jpg',
+    logo: empresa.logoCompleto ? (empresa.site || '').replace(/\/$/, '') + '/' + empresa.logoCompleto.replace(/\.svg$/, '.png') : undefined,
+    slogan: empresa.slogan,
     telephone: contato.telefoneLink || undefined,
     address: contato.endereco ? { '@type': 'PostalAddress', streetAddress: contato.endereco } : undefined,
     sameAs: ig ? ['https://instagram.com/' + ig] : undefined

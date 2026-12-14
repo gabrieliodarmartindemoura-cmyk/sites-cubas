@@ -1,4 +1,4 @@
-# Site — Cubas esculpidas e acabamentos em pedra
+# Site — JC Porcelanataria
 
 Site estático (HTML, CSS e JavaScript puro). Não precisa de banco de dados, PHP ou instalação.
 Funciona em qualquer plano de hospedagem da Hostinger.
@@ -21,12 +21,9 @@ assets/img/             Capas dos vídeos, imagens de apoio, favicon e imagem de
 Obrigatório:
 
 - `contato.whatsapp` — somente números, com 55 e DDD. Ex.: `5511987654321`
-- `contato.telefone` e `contato.telefoneLink`
-- `contato.instagram` — só o usuário, sem @
-- `contato.horarios`
-- `empresa.nome`
+- `contato.telefone` e `contato.telefoneLink` (vazios = não aparecem)
 
-Opcional: `empresa.logo` (coloque o arquivo em `assets/img/` e informe o caminho), `contato.endereco`,
+Opcional: `empresa.logoSimbolo` e `empresa.logoCompleto` (caminhos dos logotipos), `contato.instagram`, `contato.horarios`, `contato.endereco`,
 `contato.mapsLink`, `contato.email`, textos de `sobre`, `servicos`, `mensagens` e `projetos`.
 Campos vazios (`""`) não aparecem no site.
 
