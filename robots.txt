@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bright-skyblue-mongoose-68.hostingersite.com/sitemap.xml
