@@ -299,7 +299,7 @@
     var val = function (n) { return (form.elements[n].value || '').trim(); };
 
     var buildMessage = function () {
-      var lines = ['Olá! Gostaria de agendar um atendimento pelo site.', ''];
+      var lines = ['Olá, JC Porcelanataria! Gostaria de agendar um atendimento pelo site.', ''];
       lines.push('*Nome:* ' + val('nome'));
       lines.push('*Serviço:* ' + val('servico'));
       lines.push('*Data de preferência:* ' + fmtDate(val('data')));
@@ -316,7 +316,7 @@
         ['Data de preferência', fmtDate(val('data'))],
         ['Horário de preferência', val('periodo')]
       ];
-      var html = 'Olá! Gostaria de agendar um atendimento pelo site.\n\n' + rows.map(function (r) {
+      var html = 'Olá, JC Porcelanataria! Gostaria de agendar um atendimento pelo site.\n\n' + rows.map(function (r) {
         return '<b>' + r[0] + ':</b> ' + (r[1] ? esc(r[1]) : '<span class="ph">—</span>');
       }).join('\n');
       if (val('descricao')) html += '\n<b>Projeto:</b> ' + esc(val('descricao'));

@@ -23,9 +23,9 @@ window.SITE_CONFIG = {
   /* ---------- CONTATO ---------- */
   contato: {
     // Somente números: 55 + DDD + número. Ex.: "5511987654321"
-    whatsapp: "5500000000000",
-    telefone: "",                       // Como deve aparecer no site. Ex.: "(11) 98765-4321". Vazio = não aparece
-    telefoneLink: "",                   // Para o link de ligação. Ex.: "+5511987654321"
+    whatsapp: "5584991295770",
+    telefone: "(84) 99129-5770",        // Como deve aparecer no site. Vazio = não aparece
+    telefoneLink: "+5584991295770",     // Para o link de ligação
     instagram: "",                      // Somente o usuário, sem @. Vazio = não aparece
     email: "",                          // Opcional
     endereco: "Rua Padre Pio, 1914 – Terra da Santa, Ceará-Mirim – RN", // Vazio = não aparece
