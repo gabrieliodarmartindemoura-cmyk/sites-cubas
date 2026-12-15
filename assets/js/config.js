@@ -92,12 +92,6 @@ window.SITE_CONFIG = {
       poster: "assets/img/poster-torneira-dourada.jpg"
     },
     {
-      titulo: "Pia esculpida com metais dourados",
-      descricao: "Pia esculpida em peça marmorizada com veios dourados e torneira dourada.",
-      video: "assets/video/pia-torneira-dourada-2.mp4",
-      poster: "assets/img/poster-pia-torneira-dourada-2.jpg"
-    },
-    {
       titulo: "Bancada preta marmorizada",
       descricao: "Bancada de cozinha em porcelanato preto com veios dourados e cuba de inox.",
       video: "assets/video/bancada-preta-marmorizada.mp4",
