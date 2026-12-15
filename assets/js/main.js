@@ -97,15 +97,31 @@
   /* ---------- Projetos (galeria de vídeos) ---------- */
   var projects = C.projetos || [];
   var gallery = $('#gallery');
+  var initial = (C.galeria && C.galeria.inicial) || projects.length;
   if (gallery) {
     gallery.innerHTML = projects.map(function (p, i) {
-      return '<figure class="card reveal" data-i="' + i + '">' +
+      return '<figure class="card reveal' + (i >= initial ? ' is-more' : '') + '" data-i="' + i + '"' + (i >= initial ? ' hidden' : '') + '>' +
         '<div class="card-media">' +
         '<video muted loop playsinline preload="none" poster="' + esc(p.poster) + '" data-src="' + esc(p.video) + '" aria-hidden="true"></video>' +
         '<button class="card-open" type="button" aria-label="Ampliar projeto: ' + esc(p.titulo) + '">' + icon('expand') + '</button>' +
         '<figcaption class="card-cap"><h3>' + esc(p.titulo) + '</h3><p>' + esc(p.descricao) + '</p></figcaption>' +
         '</div></figure>';
     }).join('');
+  }
+
+  /* Botão "Ver mais projetos" */
+  var moreBtn = $('#moreBtn');
+  var extra = projects.length - initial;
+  if (moreBtn) {
+    if (extra > 0) {
+      moreBtn.querySelector('span').textContent = 'Ver mais projetos (' + extra + ')';
+      moreBtn.addEventListener('click', function () {
+        var first = null;
+        $$('.card.is-more').forEach(function (c) { c.hidden = false; if (!first) first = c; });
+        moreBtn.parentElement.remove();
+        if (first) { var b = $('.card-open', first); if (b) b.focus({ preventScroll: true }); }
+      });
+    } else moreBtn.parentElement.remove();
   }
 
   function loadVideo(v) {
@@ -142,19 +158,28 @@
   var lb = $('#lightbox');
   var lbVideo = $('#lbVideo');
   var lastFocus = null;
+  var current = 0;
+  function showProject(i) {
+    var p = projects[i];
+    if (!p) return;
+    current = i;
+    lbVideo.src = p.video;
+    lbVideo.poster = p.poster;
+    $('#lbTitle').textContent = p.titulo;
+    $('#lbDesc').textContent = p.descricao;
+    $('#lbCount').textContent = (i + 1) + ' de ' + projects.length;
+    $('#lbCta').href = waLink(fill(msgs.projeto, { projeto: p.titulo }));
+    safePlay(lbVideo);
+  }
+  function step(d) { showProject((current + d + projects.length) % projects.length); }
   function openLightbox(i) {
     var p = projects[i];
     if (!p || !lb) return;
     lastFocus = doc.activeElement;
     $$('.card video').forEach(function (v) { v.pause(); });
-    lbVideo.src = p.video;
-    lbVideo.poster = p.poster;
-    $('#lbTitle').textContent = p.titulo;
-    $('#lbDesc').textContent = p.descricao;
-    $('#lbCta').href = waLink(fill(msgs.projeto, { projeto: p.titulo }));
     if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
     doc.body.style.overflow = 'hidden';
-    safePlay(lbVideo);
+    showProject(i);
   }
   function closeLightbox() {
     if (!lb) return;
@@ -165,6 +190,13 @@
   }
   if (lb) {
     $('#lbClose').addEventListener('click', closeLightbox);
+    $('#lbPrev').addEventListener('click', function () { step(-1); });
+    $('#lbNext').addEventListener('click', function () { step(1); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.target === lbVideo) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
     lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
     lb.addEventListener('close', function () {
       doc.body.style.overflow = '';

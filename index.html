@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/img/poster-torneira-dourada.jpg">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -162,6 +162,9 @@
       <p class="muted">Vídeos reais de peças produzidas pela JC Porcelanataria. Toque em um projeto para assistir em tela ampliada.</p>
     </div>
     <div class="gallery" id="gallery"></div>
+    <div class="more-wrap">
+      <button class="btn btn-outline" type="button" id="moreBtn"><span>Ver mais projetos</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -267,9 +270,14 @@
     <button class="lb-close" type="button" id="lbClose" aria-label="Fechar">
       <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
     </button>
-    <video id="lbVideo" controls playsinline muted loop></video>
+    <div class="lb-stage">
+      <video id="lbVideo" controls playsinline muted loop></video>
+      <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="Projeto anterior"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="Próximo projeto"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
     <div class="lb-info">
       <div>
+        <p class="lb-count" id="lbCount"></p>
         <h3 id="lbTitle"></h3>
         <p id="lbDesc"></p>
       </div>
@@ -280,7 +288,7 @@
   </div>
 </dialog>
 
-<script src="assets/js/config.js?v=3"></script>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

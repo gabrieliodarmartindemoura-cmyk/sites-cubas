@@ -81,6 +81,8 @@ window.SITE_CONFIG = {
   ],
 
   /* ---------- PROJETOS (VÍDEOS) ---------- */
+  // O primeiro aparece em destaque. Os 6 primeiros aparecem logo de início;
+  // os demais surgem ao tocar em "Ver mais projetos" (ajuste em galeria.inicial).
   projetos: [
     {
       titulo: "Pia esculpida com torneira dourada",
@@ -89,10 +91,64 @@ window.SITE_CONFIG = {
       poster: "assets/img/poster-torneira-dourada.jpg"
     },
     {
+      titulo: "Pia esculpida com metais dourados",
+      descricao: "Pia esculpida em peça marmorizada com veios dourados e torneira dourada.",
+      video: "assets/video/pia-torneira-dourada-2.mp4",
+      poster: "assets/img/poster-pia-torneira-dourada-2.jpg"
+    },
+    {
+      titulo: "Bancada preta marmorizada",
+      descricao: "Bancada de cozinha em porcelanato preto com veios dourados e cuba de inox.",
+      video: "assets/video/bancada-preta-marmorizada.mp4",
+      poster: "assets/img/poster-bancada-preta-marmorizada.jpg"
+    },
+    {
       titulo: "Pia esculpida branca marmorizada",
       descricao: "Peça branca com veios marmorizados, linhas retas e acabamento polido.",
       video: "assets/video/cuba-marmorizada-branca.mp4",
       poster: "assets/img/poster-marmorizada-branca.jpg"
+    },
+    {
+      titulo: "Pia esculpida com torneira rosé",
+      descricao: "Pia esculpida com frontão e torneira em tom rosé.",
+      video: "assets/video/pia-torneira-rose.mp4",
+      poster: "assets/img/poster-pia-torneira-rose.jpg"
+    },
+    {
+      titulo: "Pia esculpida com gabinete",
+      descricao: "Pia esculpida com gabinete revestido e puxadores dourados.",
+      video: "assets/video/pia-gabinete-puxadores-dourados.mp4",
+      poster: "assets/img/poster-pia-gabinete-puxadores-dourados.jpg"
+    },
+    {
+      titulo: "Pia esculpida com torneira preta",
+      descricao: "Pia esculpida marmorizada com frontão e metais pretos.",
+      video: "assets/video/pia-torneira-preta.mp4",
+      poster: "assets/img/poster-pia-torneira-preta.jpg"
+    },
+    {
+      titulo: "Bancada de cozinha com cooktop",
+      descricao: "Bancada de cozinha com recorte para cooktop e cuba de inox.",
+      video: "assets/video/bancada-cozinha-cooktop.mp4",
+      poster: "assets/img/poster-bancada-cozinha-cooktop.jpg"
+    },
+    {
+      titulo: "Pia esculpida com frontão",
+      descricao: "Pia esculpida branca com frontão e torneira cromada.",
+      video: "assets/video/pia-frontao-torneira-cromada.mp4",
+      poster: "assets/img/poster-pia-frontao-torneira-cromada.jpg"
+    },
+    {
+      titulo: "Pia esculpida com bancada estendida",
+      descricao: "Pia esculpida branca com bancada que se estende sobre o vaso sanitário.",
+      video: "assets/video/pia-branca-bancada-estendida.mp4",
+      poster: "assets/img/poster-pia-branca-bancada-estendida.jpg"
+    },
+    {
+      titulo: "Bancada de banheiro com prateleira",
+      descricao: "Bancada com pia esculpida e prateleira inferior.",
+      video: "assets/video/bancada-banheiro-prateleira.mp4",
+      poster: "assets/img/poster-bancada-banheiro-prateleira.jpg"
     },
     {
       titulo: "Da produção ao acabamento",
@@ -101,6 +157,7 @@ window.SITE_CONFIG = {
       poster: "assets/img/poster-fabricacao.jpg"
     }
   ],
+  galeria: { inicial: 6 },
 
   /* ---------- FORMULÁRIO DE AGENDAMENTO ---------- */
   agendamento: {
