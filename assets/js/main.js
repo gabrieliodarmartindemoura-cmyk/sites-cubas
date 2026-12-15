@@ -88,6 +88,7 @@
   if (svcGrid) {
     svcGrid.innerHTML = services.map(function (s) {
       return '<li class="svc reveal">' + (ICONS[s.icone] ? '<span class="svc-ic">' + icon(ICONS[s.icone]) + '</span>' : '') + '<h3>' + esc(s.titulo) + '</h3><p>' + esc(s.texto) + '</p>' +
+        (empresa.areaDestaque ? '<span class="svc-area">' + icon('truck') + esc(empresa.areaDestaque) + '</span>' : '') +
         '<a href="' + esc(waLink(fill(msgs.servico, { servico: s.titulo }))) + '" target="_blank" rel="noopener">Solicitar orçamento' + icon('arrow') + '</a></li>';
     }).join('') +
       '<li class="svc svc-cta reveal"><span class="svc-ic">' + icon('wa') + '</span><h3>Tem um projeto diferente?</h3><p>Conte sua ideia. Avaliamos medidas, formato e acabamento para criar uma peça exclusiva.</p>' +
@@ -265,11 +266,12 @@
   /* Linha de localização na abertura */
   var heroArea = $('#heroArea');
   if (heroArea) {
-    var bits = [];
-    if (empresa.cidade) bits.push(empresa.cidade);
-    if (empresa.areaAtendimento) bits.push('Entrega e instalação em Natal e região');
-    if (bits.length) $('span', heroArea).textContent = bits.join(' · '); else heroArea.remove();
+    if (!empresa.areaDestaque) { var pill = $('.pill', heroArea); if (pill) pill.remove(); }
+    if (!empresa.cidade) { var city = $('.hero-city', heroArea); if (city) city.remove(); }
+    if (!empresa.areaDestaque && !empresa.cidade) heroArea.remove();
   }
+  var areaSec = $('#regiao');
+  if (areaSec && !empresa.areaAtendimento) areaSec.remove();
 
   var yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 

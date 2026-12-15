@@ -16,7 +16,8 @@ window.SITE_CONFIG = {
     logoSimbolo:  "assets/img/marca/logo-jc-simbolo-transparente.svg",        // usado no cabeçalho
     logoCompleto: "assets/img/marca/logo-jc-porcelanataria-transparente.svg", // usado na abertura e no rodapé
     cidade: "Ceará-Mirim – RN",          // Usado no SEO e na abertura
-    areaAtendimento: "Entregamos e instalamos em Natal – RN e região.", // Vazio = não aparece
+    areaAtendimento: "Entregamos e instalamos em Natal e em toda a região.", // Vazio = não aparece
+    areaDestaque: "Entrega e instalação em Natal e toda a região", // Frase curta da abertura e dos serviços
     site: "https://bright-skyblue-mongoose-68.hostingersite.com" // Domínio final (usado no SEO)
   },
 
@@ -38,6 +39,7 @@ window.SITE_CONFIG = {
   /* ---------- MENSAGENS DO WHATSAPP ---------- */
   mensagens: {
     padrao:   "Olá, JC Porcelanataria! Conheci o trabalho de vocês pelo site e gostaria de mais informações.",
+    regiao:   "Olá, JC Porcelanataria! Vocês entregam e instalam na minha cidade? Moro em: ",
     orcamento:"Olá, JC Porcelanataria! Conheci o trabalho de vocês pelo site e gostaria de solicitar um orçamento.",
     flutuante:"Olá, JC Porcelanataria! Vim pelo site e gostaria de falar com vocês.",
     contato:  "Olá, JC Porcelanataria! Vim pelo site e gostaria de tirar algumas dúvidas.",
@@ -69,7 +71,7 @@ window.SITE_CONFIG = {
       { titulo: "Conversa",  texto: "Entendemos o ambiente, as medidas e o estilo que você procura." },
       { titulo: "Projeto",   texto: "Definimos formato, dimensões e acabamento da peça." },
       { titulo: "Produção",  texto: "A peça é cortada, montada e acabada com precisão." },
-      { titulo: "Entrega e instalação", texto: "Levamos e instalamos a peça em Natal e região, conferindo cada detalhe." }
+      { titulo: "Entrega e instalação", texto: "Levamos e instalamos a peça em Natal e em toda a região, conferindo cada detalhe." }
     ]
   },
 
@@ -163,6 +165,6 @@ window.SITE_CONFIG = {
   /* ---------- SEO ---------- */
   seo: {
     titulo: "JC Porcelanataria | Pias de porcelanato, nichos e bancadas",
-    descricao: "JC Porcelanataria em Ceará-Mirim – RN: pias de porcelanato, nichos e bancadas sob medida, com entrega e instalação em Natal e região. Agende pelo WhatsApp."
+    descricao: "JC Porcelanataria em Ceará-Mirim – RN: pias de porcelanato, nichos e bancadas sob medida, com entrega e instalação em Natal e em toda a região. Agende pelo WhatsApp."
   }
 };
