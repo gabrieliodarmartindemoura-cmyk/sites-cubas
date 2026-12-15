@@ -243,6 +243,7 @@
   if (contato.telefone) items.push({ ic: 'phone', label: 'Telefone', html: '<a href="tel:' + esc(contato.telefoneLink || '') + '">' + esc(contato.telefone) + '</a>' });
   if (ig) items.push({ ic: 'ig', label: 'Instagram', html: '<a href="https://instagram.com/' + esc(ig) + '" target="_blank" rel="noopener">@' + esc(ig) + '</a>' });
   if (contato.email) items.push({ ic: 'mail', label: 'E-mail', html: '<a href="mailto:' + esc(contato.email) + '">' + esc(contato.email) + '</a>' });
+  if (empresa.areaAtendimento) items.push({ ic: 'truck', label: 'Entrega e instalação', html: '<span>' + esc(empresa.areaAtendimento) + '</span>' });
   if (contato.endereco) items.push({ ic: 'pin', label: 'Endereço', html: contato.mapsLink ? '<a href="' + esc(contato.mapsLink) + '" target="_blank" rel="noopener">' + esc(contato.endereco) + '</a>' : '<span>' + esc(contato.endereco) + '</span>' });
   var hrs = contato.horarios || [];
   if (hrs.length) items.push({ ic: 'clock', label: 'Horários de atendimento', html: '<span class="hours">' + hrs.map(function (h) { return '<span>' + esc(h.dias) + ': ' + esc(h.horas) + '</span>'; }).join('') + '</span>' });
@@ -261,6 +262,15 @@
     if (contato.endereco) f.push('<a href="' + esc(contato.mapsLink || '#contato') + '"' + (contato.mapsLink ? ' target="_blank" rel="noopener"' : '') + '>' + icon('pin') + esc(contato.endereco) + '</a>');
     fc.innerHTML = f.join('');
   }
+  /* Linha de localização na abertura */
+  var heroArea = $('#heroArea');
+  if (heroArea) {
+    var bits = [];
+    if (empresa.cidade) bits.push(empresa.cidade);
+    if (empresa.areaAtendimento) bits.push('Entrega e instalação em Natal e região');
+    if (bits.length) $('span', heroArea).textContent = bits.join(' · '); else heroArea.remove();
+  }
+
   var yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- Formulário de agendamento ---------- */
@@ -442,7 +452,8 @@
     logo: empresa.logoCompleto ? (empresa.site || '').replace(/\/$/, '') + '/' + empresa.logoCompleto.replace(/\.svg$/, '.png') : undefined,
     slogan: empresa.slogan,
     telephone: contato.telefoneLink || undefined,
-    address: contato.endereco ? { '@type': 'PostalAddress', streetAddress: contato.endereco } : undefined,
+    address: contato.endereco ? { '@type': 'PostalAddress', streetAddress: 'Rua Padre Pio, 1914 – Terra da Santa', addressLocality: 'Ceará-Mirim', addressRegion: 'RN', addressCountry: 'BR' } : undefined,
+    areaServed: empresa.areaAtendimento ? [{ '@type': 'City', name: 'Natal' }, { '@type': 'City', name: 'Ceará-Mirim' }] : undefined,
     sameAs: ig ? ['https://instagram.com/' + ig] : undefined
   };
   var s = doc.createElement('script');
