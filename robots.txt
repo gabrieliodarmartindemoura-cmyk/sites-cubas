@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bright-skyblue-mongoose-68.hostingersite.com/sitemap.xml
+Sitemap: https://www.jcporcelanataria.com/sitemap.xml

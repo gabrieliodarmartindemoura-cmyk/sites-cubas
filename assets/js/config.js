@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
     cidade: "Ceará-Mirim – RN",          // Usado no SEO e na abertura
     areaAtendimento: "Entregamos e instalamos em Natal e em toda a região.", // Vazio = não aparece
     areaDestaque: "Entrega e instalação em Natal e toda a região", // Frase curta da abertura e dos serviços
-    site: "https://bright-skyblue-mongoose-68.hostingersite.com" // Domínio final (usado no SEO)
+    site: "https://www.jcporcelanataria.com" // Domínio final (usado no SEO)
   },
 
   /* ---------- CONTATO ---------- */
