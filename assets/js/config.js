@@ -164,7 +164,7 @@ window.SITE_CONFIG = {
 
   /* ---------- SEO ---------- */
   seo: {
-    titulo: "JC Porcelanataria | Pias de porcelanato, nichos e bancadas",
+    titulo: "JC Porcelanataria | Pia de porcelanato, nichos e bancadas em Natal e Ceará-Mirim – RN",
     descricao: "JC Porcelanataria em Ceará-Mirim – RN: pias de porcelanato, nichos e bancadas sob medida, com entrega e instalação em Natal e em toda a região. Agende pelo WhatsApp."
   }
 };

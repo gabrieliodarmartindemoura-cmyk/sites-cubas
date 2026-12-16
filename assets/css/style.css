@@ -294,6 +294,22 @@ p{margin:0}
 @media (max-width:860px){.booking-in{grid-template-columns:minmax(0,1fr)}.preview{display:none}}
 @media (max-width:480px){.field.half{grid-column:1/-1}}
 
+/* ---------- Perguntas frequentes ---------- */
+.faq-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+.faq .sec-head{margin-bottom:0}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;min-height:44px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item h3{font-size:clamp(18px,1.6vw,21px);font-weight:500}
+.faq-ic{position:relative;width:18px;height:18px;flex:none}
+.faq-ic::before,.faq-ic::after{content:"";position:absolute;left:0;top:8px;width:18px;height:1.5px;background:var(--green);transition:transform .35s var(--ease)}
+.faq-ic::after{transform:rotate(90deg)}
+.faq-item[open] .faq-ic::after{transform:rotate(0)}
+.faq-item p{color:var(--muted);padding:0 0 22px;max-width:620px}
+.foot-seo{font-size:13px!important;color:rgba(255,255,255,.7)!important;margin-top:10px!important}
+@media (max-width:860px){.faq-in{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- Contato ---------- */
 .contact{background:var(--navy);color:var(--night-ink);padding-bottom:clamp(32px,5vw,56px)}
 .contact .kicker{color:#3fbf6c}
