@@ -443,23 +443,5 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- Dados estruturados (SEO local) ---------- */
-  var ld = {
-    '@context': 'https://schema.org',
-    '@type': 'HomeAndConstructionBusiness',
-    name: empresa.nome,
-    description: seo.descricao,
-    url: empresa.site,
-    image: (empresa.site || '').replace(/\/$/, '') + '/assets/img/og-image.jpg',
-    logo: empresa.logoCompleto ? (empresa.site || '').replace(/\/$/, '') + '/' + empresa.logoCompleto.replace(/\.svg$/, '.png') : undefined,
-    slogan: empresa.slogan,
-    telephone: contato.telefoneLink || undefined,
-    address: contato.endereco ? { '@type': 'PostalAddress', streetAddress: 'Rua Padre Pio, 1914 – Terra da Santa', addressLocality: 'Ceará-Mirim', addressRegion: 'RN', addressCountry: 'BR' } : undefined,
-    areaServed: empresa.areaAtendimento ? [{ '@type': 'City', name: 'Natal' }, { '@type': 'City', name: 'Ceará-Mirim' }] : undefined,
-    sameAs: ig ? ['https://instagram.com/' + ig] : undefined
-  };
-  var s = doc.createElement('script');
-  s.type = 'application/ld+json';
-  s.textContent = JSON.stringify(ld);
-  doc.head.appendChild(s);
+  /* Dados estruturados (SEO): ficam fixos no <head> do index.html */
 })();
